@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Each One 💌</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffd6e0, #ffc0cb); /* FULL PINK */
+}
+
+/* Card */
+.card {
+  width: 340px;
+  background: #fff0f5; /* soft pink */
+  border-radius: 25px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(255,105,180,0.2);
+}
+
+h2 { color: #b03060; margin-bottom: 8px; }
+p { font-size: 13px; color: #a0526d; margin-bottom: 20px; }
+
+/* Envelope box */
+.envelope {
+  background: linear-gradient(to right, #ffb6c1, #ffc0cb); /* pink gradient */
+  border-radius: 15px;
+  padding: 15px;
+  margin: 10px 0;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+/* Closed text */
+.cover {
+  font-size: 14px;
+  color: #b03060;
+}
+
+/* Hidden message */
+.message {
+  display: none;
+  font-size: 14px;
+  color: white;
+}
+
+/* Opened state */
+.envelope.open {
+  background: linear-gradient(to right, #ff69b4, #ff1493); /* strong pink */
+  transform: scale(1.03);
+}
+
+.envelope.open .cover {
+  display: none;
+}
+
+.envelope.open .message {
+  display: block;
+}
+
+/* Next button */
+.next-btn {
+  margin-top: 15px;
+  padding: 13px;
+  width: 100%;
+  border-radius: 20px;
+  border: none;
+  background: #f8c8dc; /* light pink disabled */
+  color: white;
+  cursor: not-allowed;
+}
+
+/* Active */
+.next-btn.active {
+  background: linear-gradient(to right, #ff69b4, #ff1493); /* pink active */
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>Open each one 💌</h2>
+  <p>Please open all messages 🥺</p>
+
+  <div class="envelope" onclick="openMsg(this)">
+    <div class="cover">Tap to open 💌</div>
+    <div class="message">I messed up 😔</div>
+  </div>
+
+  <div class="envelope" onclick="openMsg(this)">
+    <div class="cover">Tap to open 💌</div>
+    <div class="message">I didn’t mean to hurt you 💔</div>
+  </div>
+
+  <div class="envelope" onclick="openMsg(this)">
+    <div class="cover">Tap to open 💌</div>
+    <div class="message">You matter to me 💖</div>
+  </div>
+
+  <div class="envelope" onclick="openMsg(this)">
+    <div class="cover">Tap to open 💌</div>
+    <div class="message">I’ll do better ❤️</div>
+  </div>
+
+  <button id="nextBtn" class="next-btn" disabled onclick="goNext()">Next →</button>
+
+</div>
+
+<script>
+let opened = 0;
+
+function openMsg(el) {
+  if (!el.classList.contains("open")) {
+    el.classList.add("open");
+    opened++;
+  }
+
+  if (opened === 4) {
+    let btn = document.getElementById("nextBtn");
+    btn.disabled = false;
+    btn.classList.add("active");
+  }
+}
+
+function goNext() {
+  window.location.href = "page4.html";
+}
+</script>
+
+</body>
+</html>
